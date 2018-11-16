@@ -1,7 +1,7 @@
 ## Немного об GrantedAuthority ("экшенах")
 
 В момент авторизации в `AuthUserDetailsService`, когда создается спринговский юзер `WebUserDetails` ( реализует интерфейс `UserDetails`)
-1) мы запрашиваем в БД список экшенов для текущего пользователя
+1) мы запрашиваем в БД список экшенов для роли текущего пользователя из таблицы **role_actions**
 <table border="0" style="border-collapse:collapse">
 <tr><th>role</th><th>action</th></tr>
 <tr><td>admin</td><td>USER_DASHBOARD_VIEW</td></tr>
@@ -10,7 +10,7 @@
 <tr><td>user</td><td>USER_PROFILE_VIEW</td></tr>
 <tr><td>user</td><td>USER_DASHBOARD_VIEW</td></tr></table>
 
-2) затем из этого списка создаем коллекцию `GrantedAuthority` - это перечень прав, доступных пользователю
+2) затем для полученного списка (например для admin `USER_DASHBOARD_VIEW, USER_PROFILE_VIEW, USER_LIST_VIEW`) создаем коллекцию `GrantedAuthority` - это перечень прав, доступных пользователю
 3) отдаем его в конструктор `WebUserDetails`
 4) теперь спринг знает все `GrantedAuthority` доступных авторизованному пользователю (их еще можем называть **экшены** или **права пользователя**)
 
